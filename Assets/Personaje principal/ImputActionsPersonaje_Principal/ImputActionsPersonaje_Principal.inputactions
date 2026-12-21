@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "ImputActionsPersonaje_Principal",
+    "maps": [
+        {
+            "name": "Personaje_Principal",
+            "id": "e8ce3f25-e34c-46d0-900f-22d27be02e6c",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "5de6a76d-8808-4ebb-aa6a-74d6133bce80",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "c1103bc0-223f-48ef-a2e3-fef298bb96b0",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
