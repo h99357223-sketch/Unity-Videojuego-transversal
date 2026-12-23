@@ -7,25 +7,80 @@
             "id": "e8ce3f25-e34c-46d0-900f-22d27be02e6c",
             "actions": [
                 {
-                    "name": "New action",
-                    "type": "Button",
+                    "name": "Moverse",
+                    "type": "Value",
                     "id": "5de6a76d-8808-4ebb-aa6a-74d6133bce80",
-                    "expectedControlType": "",
+                    "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false,
+                    "initialStateCheck": true,
                     "priority": 0
                 }
             ],
             "bindings": [
                 {
-                    "name": "",
-                    "id": "c1103bc0-223f-48ef-a2e3-fef298bb96b0",
-                    "path": "",
+                    "name": "2D Vector",
+                    "id": "9a113f9c-c1e4-433f-a7df-052df7ad85e1",
+                    "path": "2DVector",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "New action",
+                    "action": "Moverse",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "up",
+                    "id": "a7251a21-ae0a-4f53-a519-fe7269424e87",
+                    "path": "<Keyboard>/w",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Moverse",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "down",
+                    "id": "bc8b9021-97ad-44fc-b593-35210d898707",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Moverse",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "left",
+                    "id": "1eb10bde-8192-4a88-99ae-975e7f910b25",
+                    "path": "<Keyboard>/a",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Moverse",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "right",
+                    "id": "cb3b2361-6a0a-4512-a72b-44b5e481d506",
+                    "path": "<Keyboard>/d",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Moverse",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "c91daa04-73cd-4e86-89f3-811826b9216a",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Moverse",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
