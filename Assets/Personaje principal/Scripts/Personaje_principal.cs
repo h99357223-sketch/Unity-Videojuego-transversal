@@ -1,6 +1,7 @@
-using System;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody))]
 
@@ -11,8 +12,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] float velocidad_eje_x = 3f;
     [SerializeField] float velocidad_eje_z = 3f;
 
+    [SerializeField] float atacar = 5f;
+
     [Header("InputActions")]
     [SerializeField] InputActionReference move;
+    [SerializeField] InputActionReference attack;
 
     CharacterController characterController;
     Rigidbody RB;
@@ -21,16 +25,17 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         RB = GetComponent<Rigidbody>();
         characterController = GetComponent<CharacterController>();
+
     }
 
     private void OnEnable()
     {
         move.action.Enable();
+        attack.action.Enable();
 
 
 
-
-
+        attack.action.started += OnAttack;
 
         move.action.started += OnMove;
         move.action.performed += OnMove;
@@ -52,17 +57,19 @@ public class NewMonoBehaviourScript : MonoBehaviour
         characterController.Move(rawInput.x * velocidad_eje_x * Time.deltaTime * Vector3.right);
         characterController.Move(rawInput.y * velocidad_eje_z * Time.deltaTime * Vector3.forward);
     }
+    
 
-   
     private void OnDisable()
     {
         move.action.Disable();
-
+        attack.action.Disable();
 
 
         move.action.started -= OnMove;
         move.action.performed -= OnMove;
         move.action.canceled -= OnMove;
+
+        attack.action.started -= OnAttack;
     }
     Vector2 rawInput;
 
@@ -70,4 +77,9 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         rawInput = personaje.ReadValue<Vector2>();
     }
+    private void OnAttack(InputAction.CallbackContext personaje)
+    {
+  
+    }
 }
+

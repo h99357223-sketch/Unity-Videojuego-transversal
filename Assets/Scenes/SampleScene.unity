@@ -59648,7 +59648,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   velocidad_eje_x: 3
   velocidad_eje_z: 5
+  atacar: 5
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  attack: {fileID: 2562856254532019335, guid: 603baa9c06b960243ad132bd5742ab2d, type: 3}
 --- !u!143 &1596856685
 CharacterController:
   m_ObjectHideFlags: 0
