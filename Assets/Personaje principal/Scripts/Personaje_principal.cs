@@ -18,6 +18,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] InputActionReference move;
     [SerializeField] InputActionReference attack;
 
+
     CharacterController characterController;
     Rigidbody RB;
 
@@ -56,6 +57,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         characterController.Move(rawInput.x * velocidad_eje_x * Time.deltaTime * Vector3.right);
         characterController.Move(rawInput.y * velocidad_eje_z * Time.deltaTime * Vector3.forward);
+        
     }
     
 
