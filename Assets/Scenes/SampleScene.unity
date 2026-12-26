@@ -59995,7 +59995,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e66da7bc7cf74b418de999f696fe604, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vida_personaje
-  barra_de_vida: {fileID: 0}
+  barra_de_vida: {fileID: 1596856686}
 --- !u!1 &1605034090
 GameObject:
   m_ObjectHideFlags: 0
@@ -77237,7 +77237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -77274,7 +77274,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31206e24c34d1b04ba2d47a849b0c72e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Efecto_sangrado
+  Cantidad_de_vida: {fileID: 0}
+  barra_de_vida: {fileID: 1493777443}
+  vida: 100
+  Vida_Maxima: 100
   Barra_de_Vida: {fileID: 0}
+  Cantidad_DE_vida: {fileID: 0}
   Sangrado_Maximo: 30
   Vida_actual: 100
   efecto_sangre: {fileID: 2106238099}
