@@ -13,11 +13,26 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] float velocidad_eje_z = 3f;
 
     [SerializeField] float atacar = 5f;
+    public float tiempo_para_atacar_de_nuevo = 1.2f;
+
+    float proximo_ataque = 0f;
+
+    Daño_enemigos_normales enemigos_proximos;
+
+    public float Distancia_al_enemigo_normal = 1.5f;
+
+    bool Estar_cerca_de_enemigo = false;
 
     [Header("InputActions")]
     [SerializeField] InputActionReference move;
     [SerializeField] InputActionReference attack;
 
+    public GameObject Borde_barra_enemigos_normales;
+    public Image barra_de_vida_del_enemigo_normal;
+
+    public Daño_enemigos_normales[] enemigos;
+
+    int Enemigo_concreto = 0;
 
     CharacterController characterController;
     Rigidbody RB;
@@ -26,6 +41,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         RB = GetComponent<Rigidbody>();
         characterController = GetComponent<CharacterController>();
+
+        GetComponent<Daño_enemigos_normales>();
+
+        GetComponent<Vida_personaje>();
 
     }
 
@@ -57,7 +76,35 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         characterController.Move(rawInput.x * velocidad_eje_x * Time.deltaTime * Vector3.right);
         characterController.Move(rawInput.y * velocidad_eje_z * Time.deltaTime * Vector3.forward);
-        
+
+
+        //ENEMIGOS NORMALES
+
+        Estar_cerca_de_enemigo = false;
+
+        for(int i = 0; i < enemigos.Length; i++)
+        {
+            if (enemigos[i]) {
+
+                float distancia = Vector3.Distance(transform.position, enemigos[i].transform.position);
+
+                if (distancia <= Distancia_al_enemigo_normal)
+                {
+                    Estar_cerca_de_enemigo = true;
+
+                    Enemigo_concreto = i;
+
+                    barra_de_vida_del_enemigo_normal.fillAmount = enemigos[i].Vida_enemigo_normal / enemigos[i].Vida_MAXenemigo_normal;
+
+                    break;
+                }
+
+            }
+            
+            
+        }
+
+        Borde_barra_enemigos_normales.SetActive(Estar_cerca_de_enemigo);
     }
     
 
@@ -81,7 +128,23 @@ public class NewMonoBehaviourScript : MonoBehaviour
     }
     private void OnAttack(InputAction.CallbackContext personaje)
     {
-  
+      if(Estar_cerca_de_enemigo == true)
+        {
+            enemigos[Enemigo_concreto].Vida_enemigo_normal -= atacar;
+            proximo_ataque = Time.time + tiempo_para_atacar_de_nuevo;
+        }
+        if (enemigos[Enemigo_concreto].Vida_enemigo_normal <= 0f)
+        {
+            Destroy(enemigos[Enemigo_concreto].gameObject);
+
+            Borde_barra_enemigos_normales.SetActive(false);
+
+            Estar_cerca_de_enemigo = false;
+
+        }
     }
+
+
+    
 }
 
