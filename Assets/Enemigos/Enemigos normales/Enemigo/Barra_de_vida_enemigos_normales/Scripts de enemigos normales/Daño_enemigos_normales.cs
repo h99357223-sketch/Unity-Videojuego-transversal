@@ -13,9 +13,11 @@ public class Daño_enemigos_normales : MonoBehaviour
 
     public float Siguiente_ataque = 0f;
 
-    public float Distancia_del_enemigo = 1.2f;
+    public float Distancia_del_enemigo = 2f;
 
     public Vida_personaje vida_del_jugador;
+
+    public NewMonoBehaviourScript personaje_principal;
 
 
 
@@ -23,6 +25,7 @@ void Start()
     {
 
         GetComponent<Vida_personaje>();
+        GetComponent<NewMonoBehaviourScript>();
 
         if (Vida_enemigo_normal < 0f)
         {
@@ -46,16 +49,22 @@ void Start()
 
         float distancia = Vector3.Distance(transform.position, Protagonista.transform.position);
 
-        if(distancia <= Distancia_del_enemigo)
+        
+     if(personaje_principal.Protegerse == false)
         {
 
-            if (Time.time >= Siguiente_ataque) {
+            if (distancia <= Distancia_del_enemigo)
+            {
 
-                vida_del_jugador.Vida_del_protagonista -= Daño_de_ataque;
+                if (Time.time >= Siguiente_ataque)
+                {
 
-                Siguiente_ataque = Time.time + Tiempo_entre_ataques;
+                    vida_del_jugador.Vida_del_protagonista -= Daño_de_ataque;
+
+                    Siguiente_ataque = Time.time + Tiempo_entre_ataques;
+                }
             }
-        }
-        
+
+        }   
 }
 }

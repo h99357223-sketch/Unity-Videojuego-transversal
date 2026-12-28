@@ -12,6 +12,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] float velocidad_eje_x = 3f;
     [SerializeField] float velocidad_eje_z = 3f;
 
+    [SerializeField] public bool Protegerse = false;
     [SerializeField] float atacar = 5f;
 
     public float tiempo_para_atacar_de_nuevo = 1.2f;
@@ -34,6 +35,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] InputActionReference move;
     [SerializeField] InputActionReference attack;
 
+    [SerializeField] InputActionReference bloquear_ataque;
+
+
+    [Header("Imagenes y arrays")]
     public GameObject Borde_barra_enemigos_normales;
 
     public GameObject Borde_barra_enemigos_jefes;
@@ -71,14 +76,21 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         move.action.Enable();
         attack.action.Enable();
-
-
-
-        attack.action.started += OnAttack;
+        bloquear_ataque.action.Enable();
+        
 
         move.action.started += OnMove;
-        move.action.performed += OnMove;
+        move.action.performed += OnMove;        //Moverse
         move.action.canceled += OnMove;
+
+        attack.action.started += OnAttack;      //Atacar
+
+
+        bloquear_ataque.action.started += OnBloquear_ataque;       //Protegerse
+        bloquear_ataque.action.canceled += OnSoltar_ataque;
+
+
+
     }
 
     
@@ -160,6 +172,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         move.action.Disable();
         attack.action.Disable();
+        bloquear_ataque.action.Disable();
 
 
         move.action.started -= OnMove;
@@ -167,6 +180,9 @@ public class NewMonoBehaviourScript : MonoBehaviour
         move.action.canceled -= OnMove;
 
         attack.action.started -= OnAttack;
+
+        bloquear_ataque.action.started -= OnBloquear_ataque;
+        bloquear_ataque.action.canceled -= OnSoltar_ataque;
     }
     Vector2 rawInput;
 
@@ -178,7 +194,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         
         
-        if(estamina_de_ataque.Estas_cansado == false)
+        if(estamina_de_ataque.Estas_cansado == false && Protegerse == false)
         {
             estamina_de_ataque.Gastar_la_estamina(Estamina_gastada);
             //ENEMIGOS NORMALES
@@ -215,16 +231,23 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
                 }
             }
-            
-
-
+           
 
         }
 
 
     }
+    private void OnBloquear_ataque(InputAction.CallbackContext personaje)
+    {
+        Protegerse = true;
 
+    }
 
-    
+    private void OnSoltar_ataque(InputAction.CallbackContext personaje)
+    {
+        Protegerse = false;
+
+    }
+
 }
 

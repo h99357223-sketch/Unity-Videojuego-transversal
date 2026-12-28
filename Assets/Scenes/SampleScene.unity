@@ -21999,8 +21999,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &579301217
 GameObject:
   m_ObjectHideFlags: 0
@@ -25194,8 +25195,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &683583679
 GameObject:
   m_ObjectHideFlags: 0
@@ -37662,8 +37664,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1027342696
 GameObject:
   m_ObjectHideFlags: 0
@@ -41178,8 +41181,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1096276456
 GameObject:
   m_ObjectHideFlags: 0
@@ -41373,8 +41377,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1106324232
 GameObject:
   m_ObjectHideFlags: 0
@@ -43353,6 +43358,7 @@ MonoBehaviour:
   Siguiente_ataque: 0
   Distancia_del_enemigo: 3
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1147706865
 GameObject:
   m_ObjectHideFlags: 0
@@ -44582,8 +44588,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1166997268
 GameObject:
   m_ObjectHideFlags: 0
@@ -47039,8 +47046,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1228553023
 GameObject:
   m_ObjectHideFlags: 0
@@ -47176,8 +47184,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1237467679
 GameObject:
   m_ObjectHideFlags: 0
@@ -47984,8 +47993,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1272864862
 GameObject:
   m_ObjectHideFlags: 0
@@ -48181,8 +48191,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1278223210
 GameObject:
   m_ObjectHideFlags: 0
@@ -49385,8 +49396,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1313863193
 GameObject:
   m_ObjectHideFlags: 0
@@ -57140,8 +57152,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1516013617
 GameObject:
   m_ObjectHideFlags: 0
@@ -57591,8 +57604,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1001 &1526076452
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -58075,6 +58089,7 @@ MonoBehaviour:
   Siguiente_ataque: 0
   Distancia_del_enemigo: 3
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1538143146
 GameObject:
   m_ObjectHideFlags: 0
@@ -60449,8 +60464,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1595130376
 GameObject:
   m_ObjectHideFlags: 0
@@ -60629,6 +60645,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   velocidad_eje_x: 3
   velocidad_eje_z: 5
+  Protegerse: 0
   atacar: 5
   tiempo_para_atacar_de_nuevo: 1.2
   estamina_de_ataque: {fileID: 1596856688}
@@ -60637,6 +60654,7 @@ MonoBehaviour:
   Distancia_al_enemigo_jefes: 3
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   attack: {fileID: 2562856254532019335, guid: 603baa9c06b960243ad132bd5742ab2d, type: 3}
+  bloquear_ataque: {fileID: -6564299692090498000, guid: 603baa9c06b960243ad132bd5742ab2d, type: 3}
   Borde_barra_enemigos_normales: {fileID: 1625166262}
   Borde_barra_enemigos_jefes: {fileID: 3748662617071361381}
   barra_de_vida_del_enemigo_normal: {fileID: 1571776547}
@@ -60722,6 +60740,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e66da7bc7cf74b418de999f696fe604, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vida_personaje
+  personaje_principal: {fileID: 1596856684}
   barra_de_vida: {fileID: 1596856686}
   Vida_del_protagonista: 100
   Camaraprincipal_del_protagonista: {fileID: 197984157}
@@ -63518,8 +63537,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1685932379
 GameObject:
   m_ObjectHideFlags: 0
@@ -65889,8 +65909,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1750164094
 GameObject:
   m_ObjectHideFlags: 0
@@ -68830,8 +68851,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1806442611
 GameObject:
   m_ObjectHideFlags: 0
@@ -69092,8 +69114,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1815774643
 GameObject:
   m_ObjectHideFlags: 0
@@ -69256,6 +69279,7 @@ MonoBehaviour:
   Siguiente_ataque: 0
   Distancia_del_enemigo: 3
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1816286990
 GameObject:
   m_ObjectHideFlags: 0
@@ -69391,8 +69415,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1819492782
 GameObject:
   m_ObjectHideFlags: 0
@@ -72533,6 +72558,7 @@ MonoBehaviour:
   Siguiente_ataque: 0
   Distancia_del_enemigo: 3
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &1927086325
 GameObject:
   m_ObjectHideFlags: 0
@@ -78327,7 +78353,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2106238098
 RectTransform:
   m_ObjectHideFlags: 0
@@ -78497,6 +78523,7 @@ MonoBehaviour:
   Siguiente_ataque: 0
   Distancia_del_enemigo: 3
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &2111246334 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 211685572791908191, guid: 7bd03ae722ef20d4a9e25a475fda0452, type: 3}
@@ -78520,8 +78547,9 @@ MonoBehaviour:
   Vida_MAXenemigo_normal: 100
   Tiempo_entre_ataques: 3
   Siguiente_ataque: 0
-  Distancia_del_enemigo: 3
+  Distancia_del_enemigo: 2
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1 &2120059799
 GameObject:
   m_ObjectHideFlags: 0
@@ -79833,6 +79861,7 @@ MonoBehaviour:
   Siguiente_ataque: 0
   Distancia_del_enemigo: 3
   vida_del_jugador: {fileID: 1596856687}
+  personaje_principal: {fileID: 1596856684}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -4,6 +4,8 @@ using TMPro;
 
 public class Vida_personaje : MonoBehaviour
 {
+
+    [SerializeField] public NewMonoBehaviourScript personaje_principal;
     [SerializeField] private Barra_de_vida barra_de_vida;
     
     private void Awake()
@@ -13,7 +15,7 @@ public class Vida_personaje : MonoBehaviour
         
     }
     public float Vida_del_protagonista;
-
+ 
     public GameObject Camaraprincipal_del_protagonista;
     public GameObject Pantalla_de_muerte;
 
@@ -45,6 +47,7 @@ public class Vida_personaje : MonoBehaviour
         }
 
         Pantalla_de_muerte.SetActive(false);
+
 
 
     }
@@ -86,9 +89,12 @@ public class Vida_personaje : MonoBehaviour
         }
 
 
+
     }
     public void Recibir_daño(float Daño_recibido)
     {
         Vida_del_protagonista -= Daño_recibido;
     }
+
+    
 }
