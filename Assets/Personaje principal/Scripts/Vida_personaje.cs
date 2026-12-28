@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class Vida_personaje : MonoBehaviour
 {
@@ -11,6 +13,13 @@ public class Vida_personaje : MonoBehaviour
         
     }
     public float Vida_del_protagonista;
+
+    public GameObject Camaraprincipal_del_protagonista;
+    public GameObject Pantalla_de_muerte;
+
+    public Transform Ir_al_respawn;
+    float Tiempo_en_reaparecer = 0f;
+
 
     void Start()
     {
@@ -35,6 +44,9 @@ public class Vida_personaje : MonoBehaviour
 
         }
 
+        Pantalla_de_muerte.SetActive(false);
+
+
     }
 
     // Update is called once per frame
@@ -42,6 +54,38 @@ public class Vida_personaje : MonoBehaviour
     {
         Vida_del_protagonista = Mathf.Clamp(Vida_del_protagonista, 0f, barra_de_vida.Vida_Maxima);
         barra_de_vida.vida = Vida_del_protagonista;
+
+
+        if(Vida_del_protagonista <= 0f && Pantalla_de_muerte.activeSelf == false)
+        {
+            Pantalla_de_muerte.SetActive(true);
+
+
+            Tiempo_en_reaparecer = Time.time + 5f;
+
+           
+
+          
+        }
+
+        if(Pantalla_de_muerte.activeSelf == true && Time.time >= Tiempo_en_reaparecer)
+        {
+            Camaraprincipal_del_protagonista.SetActive(false);
+
+            GetComponent<CharacterController>().enabled = false;
+
+            transform.position = Ir_al_respawn.position;
+
+            GetComponent<CharacterController>().enabled = true;
+
+            Vida_del_protagonista = 100f;
+
+            Pantalla_de_muerte.SetActive(false);
+
+            Camaraprincipal_del_protagonista.SetActive(true);
+        }
+
+
     }
     public void Recibir_daño(float Daño_recibido)
     {
