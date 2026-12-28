@@ -13,26 +13,41 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] float velocidad_eje_z = 3f;
 
     [SerializeField] float atacar = 5f;
+
     public float tiempo_para_atacar_de_nuevo = 1.2f;
 
     float proximo_ataque = 0f;
+
+    public Estamina_de_ataque estamina_de_ataque;
+    public float Estamina_gastada = 10f;                //Estamina de ataque
 
     Daño_enemigos_normales enemigos_proximos;
 
     public float Distancia_al_enemigo_normal = 1.5f;
 
+    public float Distancia_al_enemigo_jefes = 3f;
+
     bool Estar_cerca_de_enemigo = false;
+    bool Estar_cerca_de_enemigo_jefe = false;
 
     [Header("InputActions")]
     [SerializeField] InputActionReference move;
     [SerializeField] InputActionReference attack;
 
     public GameObject Borde_barra_enemigos_normales;
+
+    public GameObject Borde_barra_enemigos_jefes;
+
     public Image barra_de_vida_del_enemigo_normal;
+
+    public Image barra_de_vida_del_enemigo_jefe;
 
     public Daño_enemigos_normales[] enemigos;
 
+    public Daño_enemigos_jefes[] enemigos_jefes;
+
     int Enemigo_concreto = 0;
+    int Jefe_concreto = 0;
 
     CharacterController characterController;
     Rigidbody RB;
@@ -44,7 +59,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         GetComponent<Daño_enemigos_normales>();
 
+        GetComponent<Daño_enemigos_jefes>();
+
         GetComponent<Vida_personaje>();
+
+        GetComponent<Estamina_de_ataque>();
 
     }
 
@@ -105,6 +124,35 @@ public class NewMonoBehaviourScript : MonoBehaviour
         }
 
         Borde_barra_enemigos_normales.SetActive(Estar_cerca_de_enemigo);
+
+        //ENEMIGOS JEFES
+
+        Estar_cerca_de_enemigo_jefe = false;
+
+        for (int i = 0; i < enemigos_jefes.Length; i++)
+        {
+            if (enemigos_jefes[i])
+            {
+
+                float distancia = Vector3.Distance(transform.position, enemigos_jefes[i].transform.position);
+
+                if (distancia <= Distancia_al_enemigo_jefes)
+                {
+                    Estar_cerca_de_enemigo_jefe = true;
+
+                    Jefe_concreto = i;
+
+                    barra_de_vida_del_enemigo_jefe.fillAmount = enemigos_jefes[i].Vida_enemigo_jefes / enemigos_jefes[i].Vida_MAXenemigo_jefes;
+
+                    break;
+                }
+
+            }
+
+
+        }
+
+        Borde_barra_enemigos_jefes.SetActive(Estar_cerca_de_enemigo_jefe);
     }
     
 
@@ -126,22 +174,54 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         rawInput = personaje.ReadValue<Vector2>();
     }
-    private void OnAttack(InputAction.CallbackContext personaje)
+    private void OnAttack(InputAction.CallbackContext personaje)                  //Acción de atacar
     {
-      if(Estar_cerca_de_enemigo == true)
+        
+        
+        if(estamina_de_ataque.Estas_cansado == false)
         {
-            enemigos[Enemigo_concreto].Vida_enemigo_normal -= atacar;
-            proximo_ataque = Time.time + tiempo_para_atacar_de_nuevo;
+            estamina_de_ataque.Gastar_la_estamina(Estamina_gastada);
+            //ENEMIGOS NORMALES
+            if (Estar_cerca_de_enemigo == true)
+            {
+                enemigos[Enemigo_concreto].Vida_enemigo_normal -= atacar;
+                proximo_ataque = Time.time + tiempo_para_atacar_de_nuevo;
+
+                if (enemigos[Enemigo_concreto].Vida_enemigo_normal <= 0f)
+                {
+                    Destroy(enemigos[Enemigo_concreto].gameObject);
+
+                    Borde_barra_enemigos_normales.SetActive(false);
+
+                    Estar_cerca_de_enemigo = false;
+
+                }
+
+            }
+            //ENEMIGOS JEFES
+
+            if (Estar_cerca_de_enemigo_jefe == true)
+            {
+                enemigos_jefes[Jefe_concreto].Vida_enemigo_jefes -= atacar;
+                proximo_ataque = Time.time + tiempo_para_atacar_de_nuevo;
+
+                if (enemigos_jefes[Jefe_concreto].Vida_enemigo_jefes <= 0f)
+                {
+                    Destroy(enemigos_jefes[Jefe_concreto].gameObject);
+
+                    Borde_barra_enemigos_jefes.SetActive(false);
+
+                    Estar_cerca_de_enemigo_jefe = false;
+
+                }
+            }
+            
+
+
+
         }
-        if (enemigos[Enemigo_concreto].Vida_enemigo_normal <= 0f)
-        {
-            Destroy(enemigos[Enemigo_concreto].gameObject);
 
-            Borde_barra_enemigos_normales.SetActive(false);
 
-            Estar_cerca_de_enemigo = false;
-
-        }
     }
 
 
