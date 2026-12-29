@@ -7,11 +7,16 @@ public class Vida_personaje : MonoBehaviour
 
     [SerializeField] public NewMonoBehaviourScript personaje_principal;     //Referencias a las clases
     [SerializeField] private Barra_de_vida barra_de_vida;
+
+    [SerializeField] public Efecto_sangrado Efecto_Sangrado;
     
     private void Awake()
     {
      GetComponent<Barra_de_vida>();
         FindAnyObjectByType<Barra_de_vida>();
+        GetComponent<Efecto_sangrado>();
+
+        Efecto_Sangrado.gameObject.SetActive(true);
         
     }
     public float Vida_del_protagonista;
@@ -77,7 +82,6 @@ public class Vida_personaje : MonoBehaviour
 
         if(Pantalla_de_muerte.activeSelf == true && Time.time >= Tiempo_en_reaparecer) //Si la pantalla de muerte está activa
         {
-            Camaraprincipal_del_protagonista.SetActive(false);
 
             GetComponent<CharacterController>().enabled = false;      //Deshabilitar los controles
 
@@ -89,7 +93,6 @@ public class Vida_personaje : MonoBehaviour
 
             Pantalla_de_muerte.SetActive(false);                      //Desactivar pantalla de muerte
 
-            Camaraprincipal_del_protagonista.SetActive(true);
         }
 
 
