@@ -10,7 +10,7 @@ public class Estamina_de_ataque : MonoBehaviour
 
     public float Recuperar_estamina = 25f;
 
-    public bool Estas_cansado = false;
+    public bool Estas_cansado = false;               //Estar cansado se activa al llegar a 0 y se desactiva al llegar a 100
    
     
     void Update()
@@ -22,7 +22,7 @@ public class Estamina_de_ataque : MonoBehaviour
 
         if(Estamina >= Estamina_MAX) {
 
-            Estamina = Estamina_MAX;
+            Estamina = Estamina_MAX;               //Si ha llegado al máximo, esta cargada y rehabilita la acion de atacar
             Estas_cansado = false;
         }
 
@@ -32,7 +32,7 @@ public class Estamina_de_ataque : MonoBehaviour
             Estas_cansado = true;
         }
 
-        Barra_de_estamina_de_ataque.fillAmount = Estamina / Estamina_MAX;
+        Barra_de_estamina_de_ataque.fillAmount = Estamina / Estamina_MAX;     //Control visual de barra de estamina
     }
 
     public void Gastar_la_estamina (float cantdad_de_gastado) {              //Cuanto de estamina se gasta cada rato

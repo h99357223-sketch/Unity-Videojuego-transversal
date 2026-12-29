@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class Efecto_sangrado : Barra_de_vida
 {
-    [SerializeField] private Barra_de_vida Barra_de_Vida;
+    [SerializeField] private Barra_de_vida Barra_de_Vida;      //Referencias a las clases
     [SerializeField] private TMP_Text Cantidad_DE_vida;
 
    
@@ -28,7 +28,7 @@ public class Efecto_sangrado : Barra_de_vida
     {
         GetComponent<Barra_de_vida>();
 
-        if(Barra_de_Vida == null)
+        if(Barra_de_Vida == null)       //Si aún no se ha detectado la barra de vida hacer una comprobación
         {
             Color color_de_principio = efecto_sangre.color;
             color_de_principio.a = 0f;
@@ -38,7 +38,7 @@ public class Efecto_sangrado : Barra_de_vida
     
     void Start()
     {
-        if(Barra_de_Vida != null)
+        if(Barra_de_Vida != null)    //Comprobación al empezar partida
         {
             Vida_actual = Barra_de_Vida.vida;
         }
@@ -71,20 +71,20 @@ public class Efecto_sangrado : Barra_de_vida
 
         
 
-        Color Color = efecto_sangre.color;
+        Color Color = efecto_sangre.color;     //Color es igual a la imagen de la sangre
    
 
-        if(barra_de_vida.fillAmount < 0.3f)
+        if(barra_de_vida.fillAmount < 0.3f)    //Si la barra de vida baja de 0.3 (lo que en el juego sería 30) 
         {
-            Color.a = (0.3f - barra_de_vida.fillAmount) / 0.3f;
+            Color.a = (0.3f - barra_de_vida.fillAmount) / 0.3f;  //Aumenta la opacidad de la imagen con el alpha que representa su opacidad conforme más baja la vida de 30
             
         }
         else
         {
-            Color.a = 0f;
+            Color.a = 0f;   //Si no, la opacidad de la imagen es 0
            
         }
-        efecto_sangre.color = Color;
+        efecto_sangre.color = Color;    //La imagen de la sangre es igual a color
 
     } 
     

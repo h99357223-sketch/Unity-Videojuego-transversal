@@ -5,7 +5,7 @@ using TMPro;
 public class Vida_personaje : MonoBehaviour
 {
 
-    [SerializeField] public NewMonoBehaviourScript personaje_principal;
+    [SerializeField] public NewMonoBehaviourScript personaje_principal;     //Referencias a las clases
     [SerializeField] private Barra_de_vida barra_de_vida;
     
     private void Awake()
@@ -16,26 +16,30 @@ public class Vida_personaje : MonoBehaviour
     }
     public float Vida_del_protagonista;
  
-    public GameObject Camaraprincipal_del_protagonista;
+    public GameObject Camaraprincipal_del_protagonista;    //GameObjects 
     public GameObject Pantalla_de_muerte;
 
-    public Transform Ir_al_respawn;
+    public Transform Ir_al_respawn;                        
     float Tiempo_en_reaparecer = 0f;
 
 
     void Start()
     {
+        transform.position = Ir_al_respawn.transform.position;         //Empezar juego en el respawn
+
         barra_de_vida.vida = barra_de_vida.Vida_Maxima;
 
-        barra_de_vida.vida = Mathf.Clamp(barra_de_vida.vida, 0f, barra_de_vida.Vida_Maxima);
+        barra_de_vida.vida = Mathf.Clamp(barra_de_vida.vida, 0f, barra_de_vida.Vida_Maxima); //Establecerle unos limites a la barra de vida entre 0 y el máximo
 
         Vida_del_protagonista = barra_de_vida.vida;
 
-        if (barra_de_vida.Vida_Maxima > 100){
+        //Ifs de limites por si acaso
+
+        if (barra_de_vida.Vida_Maxima > 100){         //Si la vida máxima es mayor a 100, es igual a 100
             barra_de_vida.Vida_Maxima = 100;
 
         }
-        if (barra_de_vida.vida < 0)
+        if (barra_de_vida.vida < 0)          //Si la vida es menor que 0, se queda en 0
         {
             barra_de_vida.vida = 0;
 
@@ -46,7 +50,7 @@ public class Vida_personaje : MonoBehaviour
 
         }
 
-        Pantalla_de_muerte.SetActive(false);
+        Pantalla_de_muerte.SetActive(false);      //Empezar juego con la pantalla de muerte apagada
 
 
 
@@ -59,31 +63,31 @@ public class Vida_personaje : MonoBehaviour
         barra_de_vida.vida = Vida_del_protagonista;
 
 
-        if(Vida_del_protagonista <= 0f && Pantalla_de_muerte.activeSelf == false)
+        if(Vida_del_protagonista <= 0f && Pantalla_de_muerte.activeSelf == false) //Si la vida es igual o inferior a 0 y la pantalla de muerte está desactivada
         {
-            Pantalla_de_muerte.SetActive(true);
+            Pantalla_de_muerte.SetActive(true);   //Activar pantalla de muerte
 
 
-            Tiempo_en_reaparecer = Time.time + 5f;
+            Tiempo_en_reaparecer = Time.time + 5f;     //Reaparecer en 5 segundos
 
            
 
           
         }
 
-        if(Pantalla_de_muerte.activeSelf == true && Time.time >= Tiempo_en_reaparecer)
+        if(Pantalla_de_muerte.activeSelf == true && Time.time >= Tiempo_en_reaparecer) //Si la pantalla de muerte está activa
         {
             Camaraprincipal_del_protagonista.SetActive(false);
 
-            GetComponent<CharacterController>().enabled = false;
+            GetComponent<CharacterController>().enabled = false;      //Deshabilitar los controles
 
-            transform.position = Ir_al_respawn.position;
+            transform.position = Ir_al_respawn.position;              //Ir al respawn
 
-            GetComponent<CharacterController>().enabled = true;
+            GetComponent<CharacterController>().enabled = true;       //Rehabilitar los controles
 
-            Vida_del_protagonista = 100f;
+            Vida_del_protagonista = 100f;                             //Subirle la vida al protagonista a 100 otra vez
 
-            Pantalla_de_muerte.SetActive(false);
+            Pantalla_de_muerte.SetActive(false);                      //Desactivar pantalla de muerte
 
             Camaraprincipal_del_protagonista.SetActive(true);
         }
@@ -91,7 +95,7 @@ public class Vida_personaje : MonoBehaviour
 
 
     }
-    public void Recibir_daño(float Daño_recibido)
+    public void Recibir_daño(float Daño_recibido)           //Función de recibir daño
     {
         Vida_del_protagonista -= Daño_recibido;
     }
